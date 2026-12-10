@@ -72,6 +72,11 @@
 
 /* Font sizes with line height */
 
+@utility text-landingHeading {
+    font-size: 92px;
+    line-height: 80px;
+}
+
 @utility text-heading4Xl {
     font-size: 36px;
     line-height: 44px;
