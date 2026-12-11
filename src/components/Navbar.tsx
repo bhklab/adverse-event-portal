@@ -35,24 +35,27 @@ const Navbar: React.FC = () => {
         return () => window.removeEventListener('scroll', () => setY(window.scrollY));
     }, []);
 
-    const navItems = [{ label: 'page1', path: '/page-1', comingSoon: false, id: 'page1' }];
+    const navItems = [
+        { label: 'Drug Index', path: '/drug-index', comingSoon: false, id: 'Drug Index' },
+        { label: 'Patient Profiles', path: '/patient-profiles', comingSoon: false, id: 'Patient Profiles' }
+    ];
 
     return (
         <div
-            className={`sticky top-0 flex flex-row gap-4 items-center px-4 w-full bg-white py-1 z-20 ${
+            className={`fixed top-0 flex flex-row gap-4 items-center px-4 w-full bg-white py-4 z-20 ${
                 y > 10 ? 'shadow-xl' : 'shadow-sm'
             }`}
         >
             {/* <Tooltip target=".page-#" position="right" content="Coming Soon!" pt={tooltipPt} mouseTrack={false} /> */}
-            <div className="flex flex-row gap-6">
+            <div className="flex flex-row gap-4">
                 <img
-                    src="/logos/vite.svg"
+                    src="/logos/ae-logo2.png"
                     alt="logo"
-                    className="w-14 hover:cursor-pointer transition-transform duration-300 ease-out hover:-rotate-12"
+                    className="w-14 hover:cursor-pointer transition-transform duration-300 ease-out hover:-rotate-20"
                     onClick={() => navigate('/')}
                 />
 
-                <div className="flex flex-row gap-4 items-center">
+                <div className="flex flex-row gap-2 items-center">
                     {navItems.map(item =>
                         item.comingSoon ? (
                             <button
@@ -60,7 +63,7 @@ const Navbar: React.FC = () => {
                                 className={`items-center justify-center my-auto hover:cursor-not-allowed group inline-grid place-items-center ${item.id}`}
                             >
                                 <span
-                                    className="col-start-1 row-start-1 text-headingSm font-medium invisible select-none"
+                                    className="col-start-1 row-start-1 text-headingSm font-medium hidden select-none"
                                     aria-hidden="true"
                                 >
                                     {item.label}
@@ -74,21 +77,20 @@ const Navbar: React.FC = () => {
                         ) : (
                             <button
                                 key={item.path}
-                                className="items-center justify-center my-auto hover:cursor-pointer group inline-grid place-items-center"
+                                className="items-center justify-center my-auto hover:cursor-pointer group flex flex-row"
                                 onClick={() => navigate(item.path)}
                             >
-                                {/* Grid wrapper stacks visible text over invisible bold width placeholder */}
                                 <span
-                                    className="col-start-1 row-start-1 text-headingSm font-medium invisible select-none"
+                                    className="col-start-1 row-start-1 text-headingSm font-medium hidden select-none"
                                     aria-hidden="true"
                                 >
                                     {item.label}
                                 </span>
                                 <span
-                                    className={`col-start-1 row-start-1 text-headingSm group-hover:text-primary group-hover:font-medium ${
+                                    className={`col-start-1 row-start-1 text-headingSm font-semibold group-hover:text-text-primary px-4 py-2 rounded-xl ${
                                         location.pathname === item.path
-                                            ? 'text-primary font-medium'
-                                            : 'text-text-secondary font-light'
+                                            ? 'text-text-primary bg-tertiary'
+                                            : 'text-text-secondary group-hover:bg-secondary'
                                     }`}
                                 >
                                     {item.label}
