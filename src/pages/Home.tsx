@@ -1,13 +1,6 @@
-import {
-    ArrowRight,
-    ChartGantt,
-    ChartLine,
-    MonitorActivity,
-    Sparkles,
-    Table,
-    UserRoundStethoscope
-} from 'lucide-react';
+import { ChartGantt, ChartLine, MonitorActivity, Table, UserRoundStethoscope } from 'lucide-react';
 import React from 'react';
+import { useNavigate } from 'react-router';
 
 const features = [
     {
@@ -28,6 +21,7 @@ const features = [
 ];
 
 const Home: React.FC = () => {
+    const navigate = useNavigate();
     return (
         <div className="relative flex flex-col bg-background min-h-screen justify-center items-center overflow-hidden">
             <div className="relative flex flex-col items-center w-full max-w-7xl px-12 pt-32 pb-20 gap-16 sm:px-6 animate-show">
@@ -44,11 +38,17 @@ const Home: React.FC = () => {
                     </p>
 
                     <div className="flex flex-row gap-4 justify-center items-center pt-2 sm:flex-col sm:w-full">
-                        <button className="group flex items-center justify-center gap-3 bg-interactive hover:bg-interactive-hover text-text-inverse font-semibold text-bodyLg px-7 py-3.5 rounded-2xl shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl cursor-pointer sm:w-full">
+                        <button
+                            className="group flex items-center justify-center gap-3 bg-interactive hover:bg-interactive-hover text-text-inverse font-semibold text-bodyLg px-7 py-3.5 rounded-2xl shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl cursor-pointer sm:w-full"
+                            onClick={() => navigate('/drug-index')}
+                        >
                             <UserRoundStethoscope className="w-5 h-5" />
                             <span>Clinician Drug Index</span>
                         </button>
-                        <button className="group flex items-center justify-center gap-3 bg-primary hover:bg-surface-hover text-text-primary font-semibold text-bodyLg px-7 py-3.5 rounded-2xl border border-border-strong shadow-button transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md cursor-pointer sm:w-full">
+                        <button
+                            className="group flex items-center justify-center gap-3 bg-primary hover:bg-surface-hover text-text-primary font-semibold text-bodyLg px-7 py-3.5 rounded-2xl border border-border-strong shadow-button transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md cursor-pointer sm:w-full"
+                            onClick={() => navigate('/patient-profiles')}
+                        >
                             <MonitorActivity className="w-5 h-5" />
                             <span>Patient Profiles</span>
                         </button>
